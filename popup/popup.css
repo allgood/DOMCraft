@@ -1,0 +1,408 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #f5f5f5;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+}
+
+header {
+  background: #14b8a6;
+  color: white;
+  padding: 16px;
+  border-bottom: 1px solid #0d9488;
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.url-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.url-scope label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.url-scope select,
+.url-scope input {
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  font-size: 13px;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  background: white;
+}
+
+.saved-configs {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.saved-configs h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.config-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-item {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.config-info {
+  flex: 1;
+}
+
+.config-scope {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.config-details {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.config-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.config-btn {
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.config-btn:hover {
+  background: #f3f4f6;
+}
+
+.config-btn.export {
+  color: #14b8a6;
+  border-color: #14b8a6;
+}
+
+.config-btn.export:hover {
+  background: #14b8a6;
+  color: white;
+}
+
+.config-btn.delete {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+.config-btn.delete:hover {
+  background: #dc2626;
+  color: white;
+}
+
+.import-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px dashed #14b8a6;
+  border-radius: 6px;
+  background: #f0fdfa;
+  color: #14b8a6;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.import-btn:hover {
+  background: #14b8a6;
+  color: white;
+}
+
+.no-configs {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+  padding: 12px;
+  font-style: italic;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: #f3f4f6;
+}
+
+.tab.active {
+  color: #14b8a6;
+  border-bottom: 2px solid #14b8a6;
+  background: white;
+}
+
+.tab-content {
+  display: none;
+  padding: 16px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rule-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rule-info {
+  flex: 1;
+}
+
+.rule-selector {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.rule-action {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.rule-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.rule-btn {
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rule-btn:hover {
+  background: #f3f4f6;
+}
+
+.rule-btn.delete {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+.rule-btn.delete:hover {
+  background: #dc2626;
+  color: white;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+.rule-editor {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: 'Courier New', monospace;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-apply {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #14b8a6;
+  color: white;
+  flex: 1;
+}
+
+.btn-primary:hover {
+  background: #0d9488;
+}
+
+.btn-secondary {
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  flex: 1;
+}
+
+.btn-secondary:hover {
+  background: #f9fafb;
+}
+
+footer {
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-apply {
+  width: 100%;
+  background: #10b981;
+  color: white;
+}
+
+.btn-apply:hover {
+  background: #059669;
+}
+
+#addNewBtn {
+  width: 100%;
+}
+
+.status {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  min-height: 16px;
+}
+
+.status.success {
+  color: #10b981;
+}
+
+.status.error {
+  color: #dc2626;
+}

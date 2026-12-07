@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOMCraft</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DOMCraft</h1>
+      <div class="url-scope">
+        <label for="urlPattern">Apply to:</label>
+        <select id="urlPattern">
+          <option value="exact">This page only</option>
+          <option value="path">This path</option>
+          <option value="domain">Entire site</option>
+          <option value="custom">Custom pattern</option>
+        </select>
+        <input type="text" id="customPattern" placeholder="*.example.com/*" style="display: none;">
+      </div>
+    </header>
+
+    <main>
+      <div class="saved-configs">
+        <h3>Saved Configurations</h3>
+        <div class="config-list" id="configList"></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="elements">Elements</button>
+        <button class="tab" data-tab="css">CSS Override</button>
+      </div>
+
+      <div id="elementsTab" class="tab-content active">
+        <button class="import-btn" id="importBtn">📥 Import Configuration</button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+        
+        <div class="rule-list" id="ruleList"></div>
+        
+        <button class="add-btn" id="addRuleBtn">+ Add Rule</button>
+        
+        <div class="rule-editor" id="ruleEditor" style="display: none;">
+          <div class="form-group">
+            <label for="selector">CSS Selector:</label>
+            <input type="text" id="selector" placeholder="#element, .class, div">
+          </div>
+          
+          <div class="form-group">
+            <label for="action">Action:</label>
+            <select id="action">
+              <option value="hide">Hide element</option>
+              <option value="remove">Remove element</option>
+              <option value="style">Modify styles</option>
+              <option value="attribute">Add/Remove attribute</option>
+            </select>
+          </div>
+          
+          <div class="form-group" id="styleProperties" style="display: none;">
+            <label for="properties">CSS Properties:</label>
+            <textarea id="properties" placeholder="color: red;&#10;font-size: 16px;"></textarea>
+          </div>
+          
+          <div class="form-group" id="attributeFields" style="display: none;">
+            <label for="attributeName">Attribute Name:</label>
+            <input type="text" id="attributeName" placeholder="class, id, data-*">
+            
+            <label for="attributeValue" style="margin-top: 8px;">Attribute Value (leave empty to remove):</label>
+            <input type="text" id="attributeValue" placeholder="my-class or empty to remove">
+          </div>
+          
+          <div class="button-group">
+            <button class="btn-primary" id="saveRuleBtn">Save</button>
+            <button class="btn-secondary" id="cancelRuleBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cssTab" class="tab-content">
+        <div class="form-group">
+          <label for="globalCSS">Custom CSS:</label>
+          <textarea id="globalCSS" placeholder="/* Your CSS overrides */&#10;body { background: #000; }"></textarea>
+        </div>
+        <button class="btn-primary" id="saveCSSBtn">Save CSS</button>
+      </div>
+    </main>
+
+    <footer>
+      <button class="btn-apply" id="applyBtn">Apply Changes</button>
+      <button class="btn-secondary" id="addNewBtn">+ New Configuration</button>
+      <div class="status" id="status"></div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
